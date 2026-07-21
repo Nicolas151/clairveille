@@ -615,9 +615,230 @@
       align-items: center;
     }
 
+    /* --- Exemple de livrable --- */
+    .sample {
+      max-width: 620px;
+      margin: 0 auto;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .sample-head {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .sample-head .from {
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .sample-head .subject {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 6px 0 0;
+    }
+
+    .sample-body {
+      padding: 26px;
+    }
+
+    .sample-body .intro {
+      color: var(--muted);
+      margin: 0 0 20px;
+    }
+
+    .sample-item {
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .sample-item .label {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--brand-2);
+      margin-bottom: 6px;
+    }
+
+    .sample-item .prio {
+      float: right;
+      font-size: .72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .sample-item h4 {
+      margin: 0 0 6px;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+    }
+
+    .sample-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .sample-item .src {
+      font-size: .76rem;
+      color: var(--brand-2);
+      margin-top: 6px;
+    }
+
+    /* --- Tarifs --- */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .plan {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan.featured {
+      border-color: var(--brand-2);
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .plan.featured::after {
+      content: "Le plus choisi";
+      position: absolute;
+      top: -12px;
+      right: 22px;
+      background: var(--brand);
+      color: white;
+      font-size: .7rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .plan h3 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .plan .tagline {
+      color: var(--muted);
+      font-size: .9rem;
+      margin: 0 0 18px;
+    }
+
+    .plan .price {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--brand);
+    }
+
+    .plan .price small {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .plan ul {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 24px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .plan ul li {
+      display: flex;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--text);
+    }
+
+    .plan ul li::before {
+      content: "✓";
+      color: var(--brand-2);
+      font-weight: 900;
+    }
+
+    .plan .btn {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .plans-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: 22px;
+    }
+
+    /* --- Fondateur --- */
+    .founder {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface-soft);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+    }
+
+    .founder-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 220px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 3rem;
+      font-weight: 800;
+    }
+
+    .founder blockquote {
+      margin: 0 0 16px;
+      font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .founder .signature {
+      font-weight: 800;
+      color: var(--brand);
+    }
+
     @media (max-width: 900px) {
       .nav-links {
         display: none;
+      }
+
+      .plans {
+        grid-template-columns: 1fr;
+      }
+
+      .founder {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .founder-avatar {
+        margin: 0 auto;
       }
 
       .hero-grid,
@@ -685,9 +906,9 @@
       </a>
 
       <nav class="nav-links" aria-label="Navigation principale">
-        <a href="#benefices">Bénéfices</a>
         <a href="#fonctionnement">Fonctionnement</a>
-        <a href="#cas">Cas d’usage</a>
+        <a href="#exemple">Exemple</a>
+        <a href="#tarifs">Tarifs</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -709,7 +930,7 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#contact">Recevoir une proposition de veille</a>
-            <a class="btn btn-secondary" href="#fonctionnement">Comment ça marche →</a>
+            <a class="btn btn-secondary" href="#exemple">Voir un exemple de livrable →</a>
           </div>
 
           <div class="hero-proof">
@@ -888,6 +1109,55 @@
       </div>
     </section>
 
+    <section id="exemple">
+      <div class="container">
+        <div class="section-head">
+          <h2>À quoi ressemble ce que vous recevez.</h2>
+          <p>
+            Pas un tableau de bord à consulter : une synthèse courte, priorisée et sourcée,
+            reçue directement dans votre boîte mail. Voici un exemple représentatif.
+          </p>
+        </div>
+
+        <div class="sample" aria-label="Exemple de synthèse de veille reçue par email">
+          <div class="sample-head">
+            <div class="from">Clairveille · Synthèse hebdomadaire</div>
+            <p class="subject">3 signaux à connaître cette semaine sur votre marché</p>
+          </div>
+          <div class="sample-body">
+            <p class="intro">
+              Bonjour, voici les informations retenues cette semaine sur votre périmètre.
+              Une action est recommandée sur le premier point.
+            </p>
+
+            <div class="sample-item">
+              <span class="prio">Priorité haute</span>
+              <span class="label">Concurrent direct</span>
+              <h4>Lancement d’une nouvelle offre sur le segment PME</h4>
+              <p><strong>Pourquoi cela compte :</strong> positionnement tarifaire proche du vôtre. À anticiper dans votre argumentaire commercial.</p>
+              <p class="src">Source : communiqué officiel — 18 juillet</p>
+            </div>
+
+            <div class="sample-item">
+              <span class="prio">À surveiller</span>
+              <span class="label">Réglementation</span>
+              <h4>Consultation ouverte sur une nouvelle obligation sectorielle</h4>
+              <p>Échéance de mise en conformité pressentie début d’année prochaine. Impact opérationnel à évaluer.</p>
+              <p class="src">Source : publication institutionnelle — 16 juillet</p>
+            </div>
+
+            <div class="sample-item">
+              <span class="prio">Opportunité</span>
+              <span class="label">Appel d’offres</span>
+              <h4>Marché public correspondant à votre expertise</h4>
+              <p>Critères principaux et date limite de dépôt synthétisés. Réponse pertinente pour votre positionnement.</p>
+              <p class="src">Source : plateforme d’appels d’offres — 15 juillet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section>
       <div class="container offer">
         <div class="offer-intro">
@@ -909,6 +1179,91 @@
             <li>Proposition tarifaire sans engagement</li>
           </ul>
           <a class="btn btn-primary" href="#contact">Recevoir une proposition de veille</a>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      TARIFS — les montants ci-dessous sont des repères à AJUSTER avec tes vrais prix
+      avant mise en ligne. Garde une fourchette visible : c'est ce qui rassure et
+      filtre les leads. Supprime cette section si tu préfères le 100 % sur-devis,
+      mais alors ajoute au moins un "à partir de X €/mois" quelque part.
+    -->
+    <section id="tarifs">
+      <div class="container">
+        <div class="section-head">
+          <h2>Un tarif clair, adapté à votre périmètre.</h2>
+          <p>
+            Pas de plateforme à payer, pas d’engagement de durée. Vous payez un service
+            calibré sur ce que vous voulez suivre. Voici nos formats de départ.
+          </p>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <h3>Essentiel</h3>
+            <p class="tagline">Un périmètre ciblé, l’essentiel sans bruit.</p>
+            <div class="price">290&nbsp;€<small> / mois</small></div>
+            <ul>
+              <li>1 thème de veille (ex. concurrents)</li>
+              <li>Synthèse hebdomadaire sourcée</li>
+              <li>Alerte en cas d’urgence</li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">Demander une proposition</a>
+          </article>
+
+          <article class="plan featured">
+            <h3>Sur mesure</h3>
+            <p class="tagline">Le format le plus adapté à la plupart des besoins.</p>
+            <div class="price">590&nbsp;€<small> / mois</small></div>
+            <ul>
+              <li>Jusqu’à 3 thèmes combinés</li>
+              <li>Synthèse hebdo + alertes prioritaires</li>
+              <li>Périmètre ajusté chaque trimestre</li>
+              <li>Point de suivi régulier</li>
+            </ul>
+            <a class="btn btn-primary" href="#contact">Recevoir une proposition</a>
+          </article>
+
+          <article class="plan">
+            <h3>Étendu</h3>
+            <p class="tagline">Plusieurs périmètres, plusieurs interlocuteurs.</p>
+            <div class="price">Sur devis</div>
+            <ul>
+              <li>Périmètre large ou multi-sujets</li>
+              <li>Rythme et formats personnalisés</li>
+              <li>Restitution adaptée à vos équipes</li>
+            </ul>
+            <a class="btn btn-secondary" href="#contact">En discuter</a>
+          </article>
+        </div>
+
+        <p class="plans-note">
+          Chaque proposition est établie après un premier échange, sans engagement.
+          Le tarif final dépend du nombre de sujets suivis et du rythme de restitution.
+        </p>
+      </div>
+    </section>
+
+    <!--
+      FONDATEUR — remplace [Ton prénom] / l'initiale par ton identité réelle, et si
+      possible l'avatar dégradé par une vraie photo (<img> à la place du <span>).
+      En pré-lancement, ce visage humain remplace les témoignages que tu n'as pas encore.
+    -->
+    <section>
+      <div class="container">
+        <div class="founder">
+          <div class="founder-avatar" aria-hidden="true">C</div>
+          <div>
+            <div class="eyebrow">Derrière Clairveille</div>
+            <blockquote>
+              « J’ai lancé Clairveille pour une raison simple : la plupart des dirigeants
+              savent que des informations décisives leur échappent, faute de temps pour les
+              chercher. Mon métier, c’est de vous rendre ce temps — et la certitude de ne
+              rien rater d’important. »
+            </blockquote>
+            <p class="signature">[Ton prénom], fondateur de Clairveille</p>
+          </div>
         </div>
       </div>
     </section>
@@ -1011,17 +1366,55 @@
         Clairveille
       </a>
       <span>© <span id="year"></span> Clairveille · Veille externalisée sur mesure · France</span>
+      <nav class="nav-links" aria-label="Liens légaux" style="display:flex">
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Confidentialité</a>
+      </nav>
     </div>
   </footer>
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    function handleSubmit(event) {
+    // ⚙️  CONFIGURATION — À RENSEIGNER AVANT MISE EN LIGNE
+    // Colle ici l'URL de ton webhook n8n (nœud "Webhook") pour recevoir les leads.
+    // Tant que c'est vide, le formulaire bascule automatiquement sur un envoi par email (mailto).
+    const FORM_WEBHOOK_URL = ""; // ex: "https://ton-instance.n8n.cloud/webhook/clairveille-lead"
+    const CONTACT_EMAIL = "contact@clairveille.fr"; // ← remplace par ta vraie adresse
+
+    async function handleSubmit(event) {
       event.preventDefault();
+      const form = event.target;
       const message = document.getElementById("form-message");
-      message.textContent = "Merci. Votre demande a bien été enregistrée. Nous vous répondrons sous 48 h ouvrées.";
-      event.target.reset();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      if (FORM_WEBHOOK_URL) {
+        try {
+          const res = await fetch(FORM_WEBHOOK_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error("Réponse " + res.status);
+          message.textContent = "Merci. Votre demande a bien été enregistrée. Nous vous répondrons sous 48 h ouvrées.";
+          form.reset();
+        } catch (err) {
+          message.textContent = "Une erreur est survenue. Écrivez-nous directement à " + CONTACT_EMAIL + ".";
+        }
+        return;
+      }
+
+      // Fallback sans backend : ouvre le client mail pré-rempli (aucun lead perdu).
+      const subject = encodeURIComponent("Demande de proposition de veille — " + (data.company || data.name || ""));
+      const body = encodeURIComponent(
+        "Nom : " + (data.name || "") + "\n" +
+        "Entreprise : " + (data.company || "") + "\n" +
+        "Email : " + (data.email || "") + "\n" +
+        "Secteur : " + (data.sector || "") + "\n\n" +
+        "Ce que je veux suivre :\n" + (data.message || "")
+      );
+      window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
+      message.textContent = "Votre logiciel de messagerie va s’ouvrir pour finaliser l’envoi. Ou écrivez-nous à " + CONTACT_EMAIL + ".";
     }
   </script>
 </body>
