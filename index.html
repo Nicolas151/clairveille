@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Clairveille prend en charge votre veille concurrentielle, réglementaire et sectorielle, puis vous transmet uniquement les informations qui méritent votre attention." />
+  <title>Clairveille — Vous dirigez. Nous gardons l’horizon.</title>
+
+  <style>
+    :root {
+      --bg: #f5f7f2;
+      --surface: #ffffff;
+      --surface-soft: #eef3eb;
+      --text: #172019;
+      --muted: #5d685f;
+      --line: #dce4da;
+      --brand: #244c38;
+      --brand-2: #3b7555;
+      --accent: #d9efc8;
+      --shadow: 0 24px 70px rgba(31, 61, 44, 0.10);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(217, 239, 200, 0.75), transparent 32%),
+        var(--bg);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    .container {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 247, 242, 0.88);
+      border-bottom: 1px solid rgba(220, 228, 218, 0.8);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-size: 1.2rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      position: relative;
+      box-shadow: 0 10px 24px rgba(36, 76, 56, 0.24);
+    }
+
+    .brand-mark::before,
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .brand-mark::before {
+      width: 19px;
+      height: 4px;
+      left: 10px;
+      top: 12px;
+      transform: rotate(-18deg);
+    }
+
+    .brand-mark::after {
+      width: 14px;
+      height: 4px;
+      left: 13px;
+      top: 21px;
+      transform: rotate(18deg);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--brand);
+      box-shadow: 0 14px 30px rgba(36, 76, 56, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #183c2a;
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.75);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 92px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: rgba(255,255,255,.8);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: .85rem;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      line-height: 1.08;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.7rem);
+      margin-bottom: 24px;
+      max-width: 820px;
+    }
+
+    h1 span {
+      color: var(--brand-2);
+    }
+
+    .hero-copy {
+      font-size: 1.18rem;
+      color: var(--muted);
+      max-width: 650px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+
+    .hero-proof span::before {
+      content: "✓";
+      color: var(--brand-2);
+      font-weight: 900;
+      margin-right: 7px;
+    }
+
+    .dashboard {
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(220, 228, 218, 0.9);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      inset: auto -70px -90px auto;
+      width: 220px;
+      height: 220px;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: .6;
+    }
+
+    .window-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd6cc;
+    }
+
+    .status {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      font-size: .78rem;
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .signal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .signal-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: .78rem;
+      margin-bottom: 8px;
+    }
+
+    .signal-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .signal-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .signal-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 5px 9px;
+      background: var(--accent);
+      color: var(--brand);
+      border-radius: 999px;
+      font-size: .72rem;
+      font-weight: 800;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      margin-bottom: 0;
+      max-width: 750px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 430px;
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.8);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      min-height: 250px;
+    }
+
+    .card-number {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-weight: 900;
+      margin-bottom: 46px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .contrast {
+      background: var(--brand);
+      color: white;
+      border-radius: 36px;
+      margin: 0 16px;
+      overflow: hidden;
+    }
+
+    .contrast .container {
+      padding: 88px 0;
+    }
+
+    .contrast .section-head p,
+    .contrast .card p {
+      color: rgba(255,255,255,.72);
+    }
+
+    .contrast .card {
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .contrast .card-number {
+      background: rgba(217,239,200,.14);
+      color: var(--accent);
+    }
+
+    .use-cases {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .use-case {
+      padding: 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .use-case small {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--brand-2);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .use-case h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .use-case p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .quote {
+      margin-top: 18px;
+      background: var(--accent);
+      border-radius: var(--radius-lg);
+      padding: 46px;
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .quote strong {
+      font-size: 1.1rem;
+      color: var(--brand);
+    }
+
+    .quote blockquote {
+      font-size: clamp(1.45rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+
+    .offer {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .offer-intro,
+    .offer-box {
+      border-radius: var(--radius-lg);
+      padding: 38px;
+    }
+
+    .offer-intro {
+      background: var(--surface-soft);
+    }
+
+    .offer-intro h2 {
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+    }
+
+    .offer-intro p {
+      color: var(--muted);
+    }
+
+    .offer-box {
+      background: white;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .offer-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 18px;
+    }
+
+    .offer-list {
+      padding: 0;
+      margin: 0 0 28px;
+      list-style: none;
+    }
+
+    .offer-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+    }
+
+    .offer-list li::before {
+      content: "✓";
+      color: var(--brand-2);
+      font-weight: 900;
+    }
+
+    .faq {
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: rgba(255,255,255,.8);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    details p {
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    .contact {
+      background: #132b20;
+      color: white;
+      border-radius: 36px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .contact h2 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      margin-bottom: 18px;
+    }
+
+    .contact p {
+      color: rgba(255,255,255,.7);
+    }
+
+    .contact-form {
+      background: white;
+      border-radius: 22px;
+      padding: 24px;
+      color: var(--text);
+    }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: .9rem;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 14px;
+      background: #fbfcfa;
+      color: var(--text);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-note {
+      font-size: .78rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 38px 0 50px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-grid,
+      .offer,
+      .contact,
+      .quote {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .use-cases {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 18px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .nav .btn {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 64px;
+      }
+
+      h1 {
+        font-size: 3.2rem;
+      }
+
+      section {
+        padding: 64px 0;
+      }
+
+      .contact,
+      .offer-intro,
+      .offer-box,
+      .quote {
+        padding: 28px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Accueil Clairveille">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Clairveille
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#benefices">Bénéfices</a>
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#cas">Cas d’usage</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contact">Recevoir une proposition</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Veille externalisée · sur mesure</div>
+          <h1>Vous dirigez. <span>Nous gardons l’horizon.</span></h1>
+          <p class="hero-copy">
+            Chaque semaine, une multitude de signaux comptent pour votre entreprise :
+            concurrents, réglementation, marché, fournisseurs. Clairveille les surveille,
+            les vérifie et ne vous transmet que ce qui mérite votre attention.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Recevoir une proposition de veille</a>
+            <a class="btn btn-secondary" href="#fonctionnement">Comment ça marche →</a>
+          </div>
+
+          <div class="hero-proof">
+            <span>Un service, pas un logiciel</span>
+            <span>Informations vérifiées et sourcées</span>
+            <span>Rien à installer</span>
+          </div>
+        </div>
+
+        <div class="dashboard" aria-label="Exemple de synthèse de veille">
+          <div class="window-bar">
+            <div class="dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <span class="status">Synthèse du jour</span>
+          </div>
+
+          <article class="signal-card">
+            <div class="signal-meta">
+              <span>Concurrent direct</span>
+              <span>Priorité haute</span>
+            </div>
+            <h3>Nouvelle offre lancée sur le segment PME</h3>
+            <p><strong>Pourquoi cela compte :</strong> impact potentiel sur votre positionnement tarifaire et votre argumentaire commercial.</p>
+            <p style="margin-top:8px;font-size:.78rem;">Source : communiqué officiel · 18 juillet</p>
+            <span class="signal-tag">Action recommandée</span>
+          </article>
+
+          <article class="signal-card">
+            <div class="signal-meta">
+              <span>Évolution marché</span>
+              <span>À surveiller</span>
+            </div>
+            <h3>Hausse des demandes autour d’un nouveau besoin client</h3>
+            <p>Signal émergent détecté dans plusieurs publications sectorielles.</p>
+          </article>
+
+          <article class="signal-card">
+            <div class="signal-meta">
+              <span>Opportunité</span>
+              <span>Nouveau</span>
+            </div>
+            <h3>Appel d’offres correspondant à votre expertise</h3>
+            <p>Échéance, critères principaux et prochaines étapes déjà synthétisés.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="benefices">
+      <div class="container">
+        <div class="section-head">
+          <h2>La veille est un travail à part entière. Rarement celui pour lequel on a le temps.</h2>
+          <p>
+            Entre les outils génériques qui noient l’information et le recrutement d’un poste dédié,
+            Clairveille propose une troisième voie : confier la mission à un service sur mesure.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">01</div>
+            <h3>Faire soi-même</h3>
+            <p>
+              Des heures perdues à trier des alertes, un outil de plus à maintenir
+              et une veille qui s’arrête dès que la charge augmente.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02</div>
+            <h3>Recruter en interne</h3>
+            <p>
+              Une solution pertinente pour les besoins importants, mais longue à mettre en place
+              et parfois disproportionnée pour un périmètre ciblé.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03</div>
+            <h3>Avec Clairveille</h3>
+            <p>
+              Un périmètre défini avec vous, aucune plateforme à gérer
+              et des informations vérifiées avant transmission.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contrast" id="fonctionnement">
+      <div class="container">
+        <div class="section-head">
+          <h2>Un service, pas un logiciel.</h2>
+          <p>
+            Vous n’achetez pas un tableau de bord à consulter. Vous confiez une mission :
+            rester informé, sans avoir à y penser.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-number">1</div>
+            <h3>Nous définissons ce qui compte</h3>
+            <p>
+              Un échange permet de cerner vos priorités : concurrents, réglementation,
+              marchés, fournisseurs, opportunités et niveau d’urgence.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">2</div>
+            <h3>Nous surveillons votre périmètre</h3>
+            <p>
+              Sources officielles, presse spécialisée et mouvements des acteurs suivis :
+              le dispositif observe régulièrement les sources définies avec vous.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">3</div>
+            <h3>Nous vous transmettons l’essentiel</h3>
+            <p>
+              Chaque information retenue est contextualisée et accompagnée de sa source :
+              alerte rapide quand le sujet est urgent, synthèse régulière pour le reste.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cas">
+      <div class="container">
+        <div class="section-head">
+          <h2>Une veille taillée, pas un flux standard.</h2>
+          <p>
+            Le périmètre dépend de votre métier, de vos risques et des décisions que vous devez prendre.
+          </p>
+        </div>
+
+        <div class="use-cases">
+          <article class="use-case">
+            <small>Concurrence</small>
+            <h3>Concurrents directs</h3>
+            <p>Offres, tarifs, recrutements, campagnes et mouvements stratégiques des acteurs qui comptent pour vous.</p>
+          </article>
+
+          <article class="use-case">
+            <small>Marché</small>
+            <h3>Tendances et innovations</h3>
+            <p>Nouveaux besoins, évolutions sectorielles, innovations, entrants et signaux faibles.</p>
+          </article>
+
+          <article class="use-case">
+            <small>Réglementation</small>
+            <h3>Conformité et échéances</h3>
+            <p>Textes officiels, consultations, recommandations, échéances et impacts opérationnels.</p>
+          </article>
+
+          <article class="use-case">
+            <small>Opportunités et risques</small>
+            <h3>Appels d’offres et fournisseurs</h3>
+            <p>Appels d’offres, prix, matières premières, fournisseurs, recrutements et signaux commerciaux.</p>
+          </article>
+        </div>
+
+        <div class="quote">
+          <strong>La promesse Clairveille</strong>
+          <blockquote>
+            Notre métier n’est pas de produire plus d’information. C’est de vous rendre le temps
+            et la tranquillité de ne plus avoir à la chercher.
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container offer">
+        <div class="offer-intro">
+          <div class="eyebrow">Une première proposition, sans engagement</div>
+          <h2>Définissons ce que vous ne voulez plus rater.</h2>
+          <p>
+            À partir de votre secteur et de vos priorités, nous proposons un périmètre de veille,
+            un rythme de restitution et un tarif adaptés.
+          </p>
+        </div>
+
+        <div class="offer-box">
+          <h3>Votre proposition de veille personnalisée</h3>
+          <ul class="offer-list">
+            <li>Analyse de vos priorités et risques</li>
+            <li>Définition du périmètre et des sources</li>
+            <li>Choix des alertes et synthèses à recevoir</li>
+            <li>Exemple de livrable sourcé et contextualisé</li>
+            <li>Proposition tarifaire sans engagement</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Recevoir une proposition de veille</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Questions fréquentes</h2>
+          <p>Les points essentiels avant de confier votre veille à Clairveille.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Clairveille remplace-t-il un salarié ou une équipe interne ?</summary>
+            <p>
+              Pas nécessairement. Le service peut compléter une équipe existante, prendre en charge un périmètre précis
+              ou permettre de tester un besoin avant de créer une fonction en interne.
+            </p>
+          </details>
+
+          <details>
+            <summary>Quels types de sources peuvent être surveillés ?</summary>
+            <p>
+              Sites spécialisés, publications institutionnelles, médias, concurrents, plateformes professionnelles,
+              appels d’offres, bases publiques, newsletters et autres sources pertinentes pour votre activité.
+            </p>
+          </details>
+
+          <details>
+            <summary>Sous quelle forme recevons-nous la veille ?</summary>
+            <p>
+              Alertes ponctuelles, synthèse quotidienne ou hebdomadaire et rapport thématique.
+              Le format est défini selon les habitudes de vos équipes, sans imposer un nouvel outil.
+            </p>
+          </details>
+
+          <details>
+            <summary>Le service est-il standardisé ?</summary>
+            <p>
+              Non. Chaque dispositif est conçu à partir de vos objectifs, de votre secteur, de votre niveau de maturité
+              et des décisions que la veille doit permettre d’éclairer.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div>
+            <div class="eyebrow">Recevoir une proposition</div>
+            <h2>Dites-nous ce que vous aimeriez ne plus jamais rater.</h2>
+            <p>
+              Nous revenons vers vous avec un périmètre de veille proposé,
+              un format de restitution et un tarif, sans engagement.
+            </p>
+          </div>
+
+          <form class="contact-form" onsubmit="handleSubmit(event)">
+            <div class="field">
+              <label for="name">Nom</label>
+              <input id="name" name="name" type="text" placeholder="Votre nom" required />
+            </div>
+
+            <div class="field">
+              <label for="company">Entreprise</label>
+              <input id="company" name="company" type="text" placeholder="Nom de votre entreprise" required />
+            </div>
+
+            <div class="field">
+              <label for="email">Email professionnel</label>
+              <input id="email" name="email" type="email" placeholder="vous@entreprise.fr" required />
+            </div>
+
+            <div class="field">
+              <label for="sector">Votre secteur</label>
+              <input id="sector" name="sector" type="text" placeholder="Ex. : agroalimentaire, BTP, industrie…" />
+            </div>
+
+            <div class="field">
+              <label for="message">Ce que vous aimeriez suivre</label>
+              <textarea id="message" name="message" placeholder="Concurrents, réglementation, un marché précis, fournisseurs…"></textarea>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Recevoir ma proposition</button>
+            <p class="form-note" id="form-message">
+              Réponse sous 48 h ouvrées · Vos informations restent confidentielles et ne sont jamais revendues.
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Clairveille
+      </a>
+      <span>© <span id="year"></span> Clairveille · Veille externalisée sur mesure · France</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const message = document.getElementById("form-message");
+      message.textContent = "Merci. Votre demande a bien été enregistrée. Nous vous répondrons sous 48 h ouvrées.";
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
