@@ -3,8 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Clairveille prend en charge votre veille concurrentielle, réglementaire et sectorielle, puis vous transmet uniquement les informations qui méritent votre attention." />
-  <title>Clairveille — Vous dirigez. Nous gardons l’horizon.</title>
+  <meta name="description" content="Clairveille est un service de veille externalisée sur mesure : veille concurrentielle, réglementaire et sectorielle prise en charge de A à Z. Recevez uniquement les informations vérifiées et sourcées qui comptent pour vos décisions." />
+  <meta name="robots" content="index, follow" />
+  <title>Clairveille — Veille concurrentielle et réglementaire externalisée sur mesure</title>
+
+  <!-- TODO : remplacer par votre domaine définitif une fois le site en ligne -->
+  <link rel="canonical" href="https://www.clairveille.fr/" />
+
+  <!-- Open Graph (aperçu lors d'un partage LinkedIn, Slack, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:site_name" content="Clairveille" />
+  <meta property="og:title" content="Clairveille — Veille externalisée sur mesure" />
+  <meta property="og:description" content="Votre veille concurrentielle, réglementaire et sectorielle prise en charge de A à Z. Recevez uniquement les informations vérifiées qui comptent pour vos décisions." />
+  <meta property="og:url" content="https://www.clairveille.fr/" />
+  <!-- TODO : créer une image 1200x630 (og-image.jpg) et la déposer à la racine du site -->
+  <meta property="og:image" content="https://www.clairveille.fr/og-image.jpg" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Clairveille — Veille externalisée sur mesure" />
+  <meta name="twitter:description" content="Veille concurrentielle, réglementaire et sectorielle prise en charge de A à Z. Uniquement l'essentiel, vérifié et sourcé." />
+
+  <!-- Favicon (SVG inline, aucun fichier externe nécessaire) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23244c38'/%3E%3Crect x='14' y='20' width='32' height='7' rx='3.5' fill='%23d9efc8' transform='rotate(-10 30 23)'/%3E%3Crect x='20' y='36' width='24' height='7' rx='3.5' fill='%23d9efc8' transform='rotate(10 32 39)'/%3E%3C/svg%3E" />
+
+  <!-- Données structurées pour les moteurs de recherche -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Clairveille",
+    "description": "Service de veille externalisée sur mesure : veille concurrentielle, réglementaire, sectorielle et appels d'offres, avec livrables vérifiés et sourcés.",
+    "url": "https://www.clairveille.fr/",
+    "areaServed": "FR",
+    "knowsAbout": [
+      "veille concurrentielle",
+      "veille réglementaire",
+      "veille sectorielle",
+      "veille stratégique externalisée",
+      "appels d'offres"
+    ]
+  }
+  </script>
 
   <style>
     :root {
@@ -602,6 +643,54 @@
       margin-top: 12px;
     }
 
+    .form-note.error {
+      color: #a33a2e;
+      font-weight: 700;
+    }
+
+    .field-consent {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .field-consent input {
+      margin-top: 3px;
+    }
+
+    .field-consent a {
+      text-decoration: underline;
+    }
+
+    /* Champ honeypot anti-spam : invisible pour les humains, rempli par les robots */
+    .hp-field {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .legal {
+      padding: 0 0 64px;
+    }
+
+    .legal details {
+      margin-bottom: 12px;
+    }
+
+    .legal h3 {
+      font-size: 1rem;
+      margin: 18px 0 6px;
+    }
+
+    .legal p, .legal li {
+      font-size: .9rem;
+    }
+
     footer {
       padding: 38px 0 50px;
       color: var(--muted);
@@ -700,11 +789,12 @@
       <div class="container hero-grid">
         <div>
           <div class="eyebrow">Veille externalisée · sur mesure</div>
-          <h1>Vous dirigez. <span>Nous gardons l’horizon.</span></h1>
+          <h1>Votre veille, prise en charge. <span>L’essentiel, livré.</span></h1>
           <p class="hero-copy">
-            Chaque semaine, une multitude de signaux comptent pour votre entreprise :
-            concurrents, réglementation, marché, fournisseurs. Clairveille les surveille,
-            les vérifie et ne vous transmet que ce qui mérite votre attention.
+            Concurrents, réglementation, marché, appels d’offres : Clairveille surveille
+            votre secteur à votre place et vous livre une synthèse régulière des quelques
+            informations qui comptent vraiment — vérifiées, sourcées et contextualisées.
+            Alerte immédiate quand un sujet est urgent.
           </p>
 
           <div class="hero-actions">
@@ -968,7 +1058,13 @@
             </p>
           </div>
 
-          <form class="contact-form" onsubmit="handleSubmit(event)">
+          <form class="contact-form" id="contact-form">
+            <!-- Honeypot anti-spam : ne pas remplir -->
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Site web</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
             <div class="field">
               <label for="name">Nom</label>
               <input id="name" name="name" type="text" placeholder="Votre nom" required />
@@ -994,11 +1090,75 @@
               <textarea id="message" name="message" placeholder="Concurrents, réglementation, un marché précis, fournisseurs…"></textarea>
             </div>
 
-            <button class="btn btn-primary" type="submit">Recevoir ma proposition</button>
+            <label class="field-consent">
+              <input type="checkbox" id="consent" name="consent" required />
+              <span>
+                J’accepte que mes informations soient utilisées pour traiter ma demande,
+                conformément à la <a href="#confidentialite">politique de confidentialité</a>.
+              </span>
+            </label>
+
+            <button class="btn btn-primary" type="submit" id="submit-btn">Recevoir ma proposition</button>
             <p class="form-note" id="form-message">
               Réponse sous 48 h ouvrées · Vos informations restent confidentielles et ne sont jamais revendues.
             </p>
           </form>
+        </div>
+      </div>
+    </section>
+    <section class="legal" id="mentions-legales">
+      <div class="container">
+        <div class="faq">
+          <details>
+            <summary>Mentions légales</summary>
+            <!-- TODO : compléter les champs entre crochets avant la mise en ligne -->
+            <h3>Éditeur du site</h3>
+            <p>
+              Clairveille — [Nom / raison sociale de l’entrepreneur]<br />
+              [Statut juridique, ex. : entrepreneur individuel / SASU]<br />
+              [Adresse]<br />
+              SIREN : [numéro SIREN] · Contact : [email de contact]
+            </p>
+            <h3>Directeur de la publication</h3>
+            <p>[Nom du responsable de la publication]</p>
+            <h3>Hébergement</h3>
+            <p>
+              [Nom de l’hébergeur] — [adresse de l’hébergeur] — [site web / téléphone de l’hébergeur]
+            </p>
+            <h3>Propriété intellectuelle</h3>
+            <p>
+              L’ensemble des contenus de ce site (textes, identité visuelle, structure) est la propriété
+              de Clairveille. Toute reproduction non autorisée est interdite.
+            </p>
+          </details>
+
+          <details id="confidentialite">
+            <summary>Politique de confidentialité (RGPD)</summary>
+            <h3>Données collectées</h3>
+            <p>
+              Le formulaire de contact collecte : nom, entreprise, email professionnel, secteur d’activité
+              et le contenu de votre message. Aucune autre donnée personnelle n’est collectée et ce site
+              n’utilise pas de cookies de suivi.
+            </p>
+            <h3>Finalité et base légale</h3>
+            <p>
+              Ces données servent exclusivement à traiter votre demande et à vous adresser une proposition
+              de veille personnalisée. La base légale du traitement est votre consentement, recueilli au
+              moment de l’envoi du formulaire.
+            </p>
+            <h3>Destinataire et durée de conservation</h3>
+            <p>
+              Les données sont destinées uniquement à Clairveille et ne sont jamais cédées ni revendues
+              à des tiers. Elles sont conservées au maximum 3 ans après le dernier contact, puis supprimées.
+            </p>
+            <h3>Vos droits</h3>
+            <p>
+              Conformément au RGPD et à la loi Informatique et Libertés, vous disposez d’un droit d’accès,
+              de rectification, d’effacement, d’opposition et de portabilité de vos données. Pour l’exercer,
+              écrivez à [email de contact]. Vous pouvez également introduire une réclamation auprès de la
+              CNIL (www.cnil.fr).
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -1010,6 +1170,10 @@
         <span class="brand-mark" aria-hidden="true"></span>
         Clairveille
       </a>
+      <nav aria-label="Liens légaux">
+        <a href="#mentions-legales">Mentions légales</a> ·
+        <a href="#confidentialite">Confidentialité</a>
+      </nav>
       <span>© <span id="year"></span> Clairveille · Veille externalisée sur mesure · France</span>
     </div>
   </footer>
@@ -1017,12 +1181,75 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    function handleSubmit(event) {
+    // Ouvre le bloc légal replié correspondant quand on clique sur un lien d'ancre
+    document.querySelectorAll('a[href="#confidentialite"], a[href="#mentions-legales"]').forEach((link) => {
+      link.addEventListener("click", () => {
+        const target = document.querySelector(link.getAttribute("href"));
+        const details = target.tagName === "DETAILS" ? target : target.querySelector("details");
+        if (details) details.open = true;
+      });
+    });
+
+    // URL du webhook n8n : créer un nœud "Webhook" (méthode POST) dans votre
+    // workflow n8n, puis coller ici son URL de production.
+    const N8N_WEBHOOK_URL = "https://VOTRE-INSTANCE-N8N/webhook/clairveille-contact";
+
+    const form = document.getElementById("contact-form");
+    const messageEl = document.getElementById("form-message");
+    const submitBtn = document.getElementById("submit-btn");
+    const defaultNote = messageEl.textContent;
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      const message = document.getElementById("form-message");
-      message.textContent = "Merci. Votre demande a bien été enregistrée. Nous vous répondrons sous 48 h ouvrées.";
-      event.target.reset();
-    }
+
+      // Honeypot : si le champ caché est rempli, c'est un robot.
+      // On affiche un faux succès sans rien envoyer.
+      if (form.website.value) {
+        messageEl.textContent = "Merci. Votre demande a bien été enregistrée.";
+        form.reset();
+        return;
+      }
+
+      const payload = {
+        name: form.name.value.trim(),
+        company: form.company.value.trim(),
+        email: form.email.value.trim(),
+        sector: form.sector.value.trim(),
+        message: form.message.value.trim(),
+        consent: form.consent.checked,
+        page: window.location.href,
+        submittedAt: new Date().toISOString()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Envoi en cours…";
+      messageEl.classList.remove("error");
+
+      try {
+        const response = await fetch(N8N_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error("HTTP " + response.status);
+        }
+
+        messageEl.textContent = "Merci ! Votre demande a bien été envoyée. Nous vous répondrons sous 48 h ouvrées.";
+        form.reset();
+      } catch (error) {
+        messageEl.classList.add("error");
+        messageEl.textContent = "L’envoi a échoué. Merci de réessayer dans un instant ou de nous écrire directement par email.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Recevoir ma proposition";
+        setTimeout(() => {
+          messageEl.classList.remove("error");
+          messageEl.textContent = defaultNote;
+        }, 10000);
+      }
+    });
   </script>
 </body>
 </html>
