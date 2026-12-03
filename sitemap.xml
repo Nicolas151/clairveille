@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.clairveille.fr/</loc>
-    <lastmod>2026-07-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.clairveille.fr/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/intelligence-concurrentielle/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/analyse-strategique/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/risques-reputation/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/opportunites-commerciales/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/intelligence-de-marche/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/veille-reglementaire/</loc></url>
+  <url><loc>https://www.clairveille.fr/expertises/osint/</loc></url>
+  <url><loc>https://www.clairveille.fr/interventions/</loc></url>
+  <url><loc>https://www.clairveille.fr/methodologie/</loc></url>
+  <url><loc>https://www.clairveille.fr/livrables/</loc></url>
+  <url><loc>https://www.clairveille.fr/mentions-legales/</loc></url>
 </urlset>
