@@ -4,7 +4,7 @@ Site statique GitHub Pages — cabinet d’intelligence économique et stratégi
 
 ## Structure
 - Accueil : index.html
-- Sept expertises : expertises/
+- Huit expertises : expertises/
 - Interventions, méthodologie, livrables, mentions légales : dossiers dédiés
 - Styles et JavaScript : assets/
 - CNAME et robots.txt conservés.
@@ -17,3 +17,7 @@ Depuis la racine : `python3 -m http.server 8000`, puis ouvrir http://localhost:8
 - Vérifier les traitements du formulaire et les mentions RGPD (prestataires, durées, transferts éventuels). L'ancien webhook n8n est conservé et les champs attendus sont inchangés ; l'expertise choisie est intégrée au message. Tester le webhook et sa configuration CORS depuis le domaine réel avec une demande de test autorisée.
 - Les exemples de livrables sont fictifs et signalés comme tels. Les engagements et prestations sont à valider selon les capacités réelles de Clairveille.
 - Vérifier l'affichage sur mobile et ordinateur, puis fusionner la branche uniquement après validation.
+
+## Navigation et veille médiatique
+Les liens internes pointent explicitement vers les fichiers index.html pour fonctionner aussi en aperçu local depuis un dossier extrait. Pour un test complet du site, utiliser le serveur HTTP local. Les liens mailto requièrent un client de messagerie.
+Avant de contractualiser une veille presse ou audiovisuelle, vérifier le répertoire des sources, les licences de reproduction et de diffusion (CFC et autres ayants droit), les coûts, les horaires et la continuité de service. Aucun accès payant ou partenariat n’est présumé acquis.
