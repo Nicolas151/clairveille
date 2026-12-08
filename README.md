@@ -21,3 +21,6 @@ Depuis la racine : `python3 -m http.server 8000`, puis ouvrir http://localhost:8
 ## Navigation et veille médiatique
 Les liens internes pointent explicitement vers les fichiers index.html pour fonctionner aussi en aperçu local depuis un dossier extrait. Pour un test complet du site, utiliser le serveur HTTP local. Les liens mailto requièrent un client de messagerie.
 Avant de contractualiser une veille presse ou audiovisuelle, vérifier le répertoire des sources, les licences de reproduction et de diffusion (CFC et autres ayants droit), les coûts, les horaires et la continuité de service. Aucun accès payant ou partenariat n’est présumé acquis.
+
+## Parcours clients
+Deux pages dédiées, secteur-prive/ et secteur-public/, présentent les besoins prioritaires de chaque clientèle. Les huit expertises restent communes. Les cas d’usage sont fictifs et les prestations sur mesure, sous réserve de faisabilité.
