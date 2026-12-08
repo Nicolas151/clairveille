@@ -24,3 +24,6 @@ Avant de contractualiser une veille presse ou audiovisuelle, vérifier le réper
 
 ## Parcours clients
 Deux pages dédiées, secteur-prive/ et secteur-public/, présentent les besoins prioritaires de chaque clientèle. Les huit expertises restent communes. Les cas d’usage sont fictifs et les prestations sur mesure, sous réserve de faisabilité.
+
+## Marchés publics
+La page marches-publics/ présente les prestations et la méthode de cadrage ; les exemples de livrables sont fictifs. Avant toute réponse : vérifier les accès/licences médias, la couverture réseaux sociaux, les ressources et la continuité, les exigences d’archivage/portail, les pièces de candidature et le règlement de consultation. Aucun portail client, partenariat, certification ou licence n’est déclaré acquis. Le site ne constitue pas un canal de remise des offres.
