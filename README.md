@@ -27,3 +27,6 @@ Deux pages dédiées, secteur-prive/ et secteur-public/, présentent les besoins
 
 ## Marchés publics
 La page marches-publics/ présente les prestations et la méthode de cadrage ; les exemples de livrables sont fictifs. Avant toute réponse : vérifier les accès/licences médias, la couverture réseaux sociaux, les ressources et la continuité, les exigences d’archivage/portail, les pièces de candidature et le règlement de consultation. Aucun portail client, partenariat, certification ou licence n’est déclaré acquis. Le site ne constitue pas un canal de remise des offres.
+
+## Périmètre opérationnel V5
+Conserver les huit expertises et les observatoires économiques. Les modalités sont missions ponctuelles, veille récurrente et accompagnement externalisé. Les études sont documentaires ; les alertes et la veille quotidienne sont dimensionnées selon les capacités validées. Pas de garantie de couverture exhaustive, de gestion de crise ni d’astreinte permanente. Vérifier les droits et accès, les tests de production et la continuité avant toute contractualisation.
